@@ -200,7 +200,12 @@ local biomes = {
     GRAVEYARD = {
         icon = "https://static.wikia.nocookie.net/sol-rng/images/d/dd/Graveyard_Icon_%28BloxTrap%29.png/revision/latest?cb=20250204084147",
         color = 0x9c9591
+    },
+    AURORA = {
+        icon = "https://static.wikia.nocookie.net/sol-rng/images/f/fa/AuroraIconRDP.png/revision/latest?cb=20251224225557",
+        color = 0x38FF94
     }
+
 
 
 }
@@ -239,6 +244,8 @@ elseif biome == "PUMPKIN MOON" then
     shouldDetect = doPumpkinMoonBiomeDetection
 elseif biome == "GRAVEYARD" then
     shouldDetect = doGraveyardBiomeDetection
+elseif biome == "AURORA" then
+    shouldDetect = doAuroraBiomeDetection
 end
 local privateservermessage = ""
 if string.find(privateServerLink, "https://www.roblox.com/share?code=", 1, true)

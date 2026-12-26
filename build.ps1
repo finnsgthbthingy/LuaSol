@@ -26,7 +26,7 @@ try {
 
     Write-Host "[1/3] Packing .love ..." -ForegroundColor Cyan
     $lua = (Get-ChildItem *.lua).Name
-    tar --format zip -cf build\game.love --exclude="*.dll" --exclude="*.exe" $lua assets socket mime ssl
+    tar --format zip -cf build\game.love --exclude="*.dll" --exclude="*.exe" $lua "GNU GENERAL PUBLIC LICENSE.txt" "changelog.txt" assets socket mime ssl
     if ($LASTEXITCODE -ne 0) { throw "tar failed" }
 
     Write-Host "[2/3] Setting icon and fusing exe ..." -ForegroundColor Cyan
@@ -43,8 +43,34 @@ try {
     Copy-Item libcrypto-4-x64.dll, libssl-4-x64.dll, ssl.dll dist
     Copy-Item socket, mime -Destination dist -Recurse
     Copy-Item "$love\license.txt" dist\love-license.txt
-    Copy-Item LICENSE, "GNU GENERAL PUBLIC LICENSE.txt" dist
+    Copy-Item LICENSE, "GNU GENERAL PUBLIC LICENSE.txt", "changelog.txt" dist
+        Write-Host ""
+    $zipChoice = Read-Host "Do you want to ZIP the build for shipping? (Y/N)"
 
+    if ($zipChoice -match "^[Yy]$") {
+        do {
+            $zipName = Read-Host "Enter a name for the ZIP file (without .zip)"
+            if ([string]::IsNullOrWhiteSpace($zipName)) {
+                Write-Host "Filename cannot be empty." -ForegroundColor Red
+            }
+        } while ([string]::IsNullOrWhiteSpace($zipName))
+
+        # Remove invalid filename characters
+        $zipName = $zipName -replace '[<>:"/\\|?*]', '_'
+        $zipPath = Join-Path dist "$zipName.zip"
+
+        if (Test-Path $zipPath) {
+            Remove-Item $zipPath -Force
+        }
+
+        Write-Host "Creating ZIP ..." -ForegroundColor Cyan
+        Compress-Archive -Path "dist\*" -DestinationPath $zipPath -CompressionLevel Optimal
+
+        Write-Host "ZIP created: $zipPath" -ForegroundColor Green
+    }
+    else {
+        Write-Host "Skipping ZIP creation." -ForegroundColor Yellow
+    }
     Write-Host "Done: dist\$name.exe" -ForegroundColor Green
 }
 catch {

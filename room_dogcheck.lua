@@ -231,9 +231,6 @@ function love.load()
 
 end
 function restart()
-    local exe = arg[0]
-
-    os.execute('start "" "' .. exe .. '"')
     love.event.quit()
 end
 local dialogueCount = 0
@@ -472,7 +469,7 @@ end
 
 local makesoulvisible = false
 function love.draw()
-
+    love.graphics.print("THIS IS A TUTORIAL, DONT FREAK OUT \n IF YOU THINK YOURE STUCK, PRESS ENTER")
     local characters = math.floor(visibleCharacters)
 
     local text = string.sub(

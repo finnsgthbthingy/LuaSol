@@ -1,0 +1,35 @@
+v1.3.2
+added aurora and deleted pumpkin moon and graveyard for the Christmas update
+v1.3.1
+QOL update for me and users
+polished the ui on biomes a little bit
+added a tutorial disclaimer on the... tutorial. explaining that its a... tutorial
+added a inapp changelog
+---INFO FOR DEVS---
+Made the Biome Randomizer and the Strange Controller a single function with a item name input for ease of use and other auto item usages in the future
+yeah yall dont get much
+losers >:p (jk i love all of you)
+
+v1.3.0
+LUASOL V1.3.0!!!!!!! YIPPEEEEE!!!
+hey yall, its been a while. i havent updated the macro in a while and im terribly sorry for that, nevertheless the halloween update and the auto br and sc update is here! its my first time messing around with win32 apis so sorry if its a bit wacky but um it is what it is :3
+
+v1.2.0
+LuaSolV1.2.0!!!!!!!!!!!
+this is the version where i finished up the tutorial
+unfortunately i have also murdered blazing sun from the biome roster as its event in sols rng has ended
+
+v1.1.1
+added back blazing sun (whoopsie)
+(accidentally deleted blazing sun biome in v1.1.0)
+
+v1.1.0
+Hey everyone, a lot of changes this version.
+
+Biome text colors added
+Dogcheck added (u either get this if ur settings file doesnt exist or ur a new person using this)
+a previous bug that made the macro crash got fixed i think
+MASSIVE memory optimization
+
+v1.0.0
+the first release of the macro, it had biome detection and aura detection and blazing sun n more blehhh

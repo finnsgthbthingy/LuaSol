@@ -141,7 +141,7 @@ local w, h = love.window.getDesktopDimensions()
 local scale = love.window.getDPIScale()
 local screenW, screenH = w * scale, h * scale
 
-function usebr()
+function useitem(itemname)
     busyusingstuff = true
 
     wait(0.15, function()
@@ -158,7 +158,7 @@ function usebr()
                     moveRel(-1, 0)
                     leftClick()
                     wait(1, function()
-                        typeKeys("Biome Randomizer")
+                        typeKeys(itemname)
                         moveAbs(832, 473, screenW, screenH)
                         wait(2, function()
                             moveRel(-1, 0)
@@ -199,65 +199,6 @@ function usebr()
         end)
     end)
     
-end
-function usesc()
-    busyusingstuff = true
-
-    wait(0.15, function()
-        moveAbs(31, 513, screenW, screenH)
-        wait(1, function()
-            moveRel(-1, 0)
-            leftClick()
-            moveAbs(1222, 335, screenW, screenH)
-            wait(1, function()
-                moveRel(-1, 0)
-                leftClick()
-                moveAbs(1088, 369, screenW, screenH)
-                wait(1, function()
-                    moveRel(-1, 0)
-                    leftClick()
-                    wait(1, function()
-                        typeKeys("Strange Controller")
-                        moveAbs(832, 473, screenW, screenH)
-                        wait(2, function()
-                            moveRel(-1, 0)
-                            leftClick()
-                            moveAbs(569, 581, screenW, screenH)
-                            wait(1,function()
-                            moveRel(-1, 0)
-                            leftClick()
-                            wait(0.1,function()
-                                
-
-                            leftClick()
-                            wait(0.3,function ()
-                                tapKey("backspace")
-                                typeKeys("1")
-                                moveAbs(691, 574, screenW, screenH)
-                                wait(0.1,function()
-                                    moveRel(-1, 0)
-                                    leftClick()
-                                    sendWebhookMessage({
-                                        title = "Auto BR and SC usage:joystick:",
-                                        description = "Used strange controller."
-                                    })
-                                    moveAbs(1413, 304,screenW,screenH)
-                                    wait(0.1,function()
-                                        moveRel(-1,0)
-                                        leftClick()
-                                        busyusingstuff = false
-                                    end)
-                                end)
-                             end)
-                            end)
-                            end)
-                        end)
-                    end)
-                end)
-            end)
-        end)
-    end)
-
 end
 function updateWaits()
     local now = love.timer.getTime()
@@ -304,8 +245,7 @@ function loadSettings()
     dosingularitybiomedetection = settings.dosingularitybiomedetection or false
     doLostForestBiomeDetection = settings.doLostForestBiomeDetection or false
     doTheRadiantForestdetection = settings.doTheRadiantForestdetection or false
-    doGraveyardBiomeDetection = settings.doGraveyardBiomeDetection or false
-    doPumpkinMoonBiomeDetection = settings.doPumpkinMoonBiomeDetection or false
+    doAuroraBiomeDetection = settings.doAuroraBiomeDetection or false
     shouldusebr = settings.shouldusebr or false
     shouldusesc = settings.shouldusesc or false
 
@@ -442,8 +382,7 @@ local settings = {
     dosingularitybiomedetection = dosingularitybiomedetection,
     doTheRadiantForestdetection = doTheRadiantForestdetection,
     doLostForestBiomeDetection = doLostForestBiomeDetection,
-    doGraveyardBiomeDetection = doGraveyardBiomeDetection,
-    doPumpkinMoonBiomeDetection = doPumpkinMoonBiomeDetection,
+    doAuroraBiomeDetection = doAuroraBiomeDetection,
     shouldusebr = shouldusebr,
     shouldusesc = shouldusesc
 }
@@ -456,7 +395,7 @@ local settings = {
     warningShowing = true
     warningTimer = 3
 end
-local gradient = love.graphics.newShader([[
+gradient = love.graphics.newShader([[
     vec4 effect(vec4 color, Image tex, vec2 uv, vec2 screen_coords)
     {
         vec4 pixel = Texel(tex, uv) * color;
@@ -687,6 +626,11 @@ local seconds = t.hour * 3600 + t.min * 60 + t.sec
     elseif pointInBox(x, y, AutoUsageHitbox) then
         lasttab = currentTab
         currentTab = "autobrscuse"
+        rew:clone():play()
+    elseif pointInBox(x, y, ChangelogsHitbox) then
+        lasttab = currentTab
+        currentTab = "changelog"
+        rew:clone():play()
     end
     if pointInBox(x, y, normalBiomeHitbox) then
     donormalbiomedetection = not donormalbiomedetection
@@ -751,12 +695,8 @@ end
     doLostForestBiomeDetection = not doLostForestBiomeDetection
     rew:clone():play()
  end
- if pointInBox(x,y, PumpkinMoonBiomeHitbox) then
-    doPumpkinMoonBiomeDetection = not doPumpkinMoonBiomeDetection   
-    rew:clone():play()
- end
- if pointInBox(x,y, GraveyardBiomeHitbox) then
-    doGraveyardBiomeDetection = not doGraveyardBiomeDetection   
+ if pointInBox(x,y, AuroraBiomeHitbox) then
+    doAuroraBiomeDetection = not doAuroraBiomeDetection   
     rew:clone():play()
  end
  if pointInBox(x,y, autobrusehitbox) then
@@ -834,8 +774,9 @@ end
         local brTimer = 0
         local sctimer = 0
 function love.update(dt)
+
     if macrostarted == true and busyusingstuff == false and brsincelastused == 0 and shouldusebr == true then
-        usebr()
+        useitem("Biome Randomizer")
         brsincelastused = 35
     end
         if brsincelastused > 0 then
@@ -846,7 +787,7 @@ function love.update(dt)
         end
     end
     if macrostarted == true and busyusingstuff == false and scsincelastused == 0 and shouldusesc == true then
-        usesc()
+        useitem("Strange Controller")
         scsincelastused = 20
     end
         if scsincelastused > 0 then
@@ -911,6 +852,7 @@ tabmenuX = tabmenuX + (target - tabmenuX) * 10 * dt
     creditsHitbox.x = tabmenuX - 195
     licensesHitbox.x = tabmenuX - 195
     AutoUsageHitbox.x = tabmenuX - 195
+    ChangelogsHitbox.x = tabmenuX - 195
     local mx, my = love.mouse.getPosition()
 
     if isOverMenu(mx, my)
@@ -936,13 +878,13 @@ tabmenuX = tabmenuX + (target - tabmenuX) * 10 * dt
     or pointInBox(mx, my, heavenBiomeHitbox)
     or pointInBox(mx, my, corruptionBiomeHitbox)
     or pointInBox(mx, my, singularityBiomeHitbox)
-    or pointInBox(mx, my, GraveyardBiomeHitbox)
-    or pointInBox(mx, my, PumpkinMoonBiomeHitbox)
+    or pointInBox(mx, my, AuroraBiomeHitbox)
     or pointInBox(mx, my, TheRadiantForestBiomeHitbox)
     or pointInBox(mx, my, LostForestBiomeHitbox)
     or pointInBox(mx, my, AutoUsageHitbox)
     or pointInBox(mx, my, autobrusehitbox)
-    or pointInBox(mx, my, autoscusehitbox) then
+    or pointInBox(mx, my, autoscusehitbox)
+    or pointInBox(mx,my, ChangelogsHitbox) then
 
         love.mouse.setCursor(handCursor)
     else
@@ -1031,9 +973,16 @@ creditsHitbox = {
     h = 40
 }
 
+
 licensesHitbox = {
     x = tabmenuX - 195,
     y = 320,
+    w = 185,
+    h = 40
+}
+ChangelogsHitbox = {
+    x = tabmenuX - 195,
+    y = 365,
     w = 185,
     h = 40
 }

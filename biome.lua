@@ -1,6 +1,6 @@
 
-
-local presetpos = 120
+local theresanevent = true
+local presetpos = 120 * 1.5
 local spacing = 60
 function drawBiome()
     love.graphics.setColor(0.5, 0.5, 0.5, 0.5)
@@ -20,9 +20,13 @@ function drawBiome()
         love.graphics.setScissor()
 
     love.graphics.setColor(1,1,1,1)
+    drawCornerBox(200, 100, 650, 440)
+    drawCornerBox(275, 110, 500, 50)
+    love.graphics.setColor(1,1,1,1)
+    love.graphics.print("--NORMAL BIOMES--", 440,120)
 normalBiomeHitbox = drawCheckbox(
     250,
-    120,
+    presetpos,
     "Normal",
     donormalbiomedetection,
     nil,
@@ -130,26 +134,21 @@ LostForestBiomeHitbox = drawCheckbox(
 TheRadiantForestBiomeHitbox = drawCheckbox(
     250,
     presetpos + spacing * 3,
-    "The Radiant Forest",
+    "Radiant Forest",
     doTheRadiantForestdetection,
     {1, 0.906, 0, 1},
-    -40,
+    -20,
     true
 )
-PumpkinMoonBiomeHitbox = drawCheckbox(
+    drawCornerBox(275, presetpos - 10 + spacing * 4, 500, 50)
+    love.graphics.setColor(1, 1, 1, 1)
+love.graphics.print("--EVENT BIOMES--", 430, presetpos + spacing * 4)
+AuroraBiomeHitbox = drawCheckbox(
     250,
-    presetpos + spacing * 4,
-    "Pumpkin Moon",
-    doPumpkinMoonBiomeDetection,
-    {1.0, 0.647, 0.0, 1},
-    -30
-)
-GraveyardBiomeHitbox = drawCheckbox(
-    420,
-    presetpos + spacing * 4,
-    "Graveyard",
-    doGraveyardBiomeDetection,
-    {0.612, 0.5, 0.4, 1},
-    -30
+    presetpos + spacing * 5,
+    "Aurora",
+    doAuroraBiomeDetection,
+    {0.22, 1.00, 0.58, 1},
+    5
 )
 end

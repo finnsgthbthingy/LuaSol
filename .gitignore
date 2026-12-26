@@ -1,0 +1,7 @@
+.vs/
+.vscode/
+dist/
+bytecode/
+*.love
+!build/game.love
+*.zip

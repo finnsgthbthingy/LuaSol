@@ -107,6 +107,41 @@ local fonts = {}
 local width = 1000
 local height = 600
 require("functions")
+local TESS_PATHS = {
+    "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+    "C:\\Program Files (x86)\\Tesseract-OCR\\tesseract.exe",
+}
+
+-- local function findTesseract()
+--     -- 1) on PATH?
+--     local r = os.execute("tesseract --version >nul 2>&1")
+--     if r == true or r == 0 then return "tesseract" end
+
+--     -- 2) default install locations
+--     for _, p in ipairs(TESS_PATHS) do
+--         local f = io.open(p, "rb")
+--         if f then f:close() return p end
+--     end
+--     return nil
+-- end
+
+-- tesseractExe = findTesseract()
+
+-- if not tesseractExe then
+--    local choice = love.window.showMessageBox(
+--        "Tesseract required",
+--        "Tesseract OCR is required for this macro.\nInstall it now with winget?",
+--        {"Install", "Cancel", enterbutton = 1, escapebutton = 2},
+--        "warning"
+--    )
+
+--    if choice == 1 then
+--        -- single line, opens its own console window and stays open
+--        os.execute('start "Installing Tesseract" cmd /k "winget install --id UB-Mannheim.TesseractOCR --exact --accept-source-agreements --accept-package-agreements"')
+--    end
+--else
+--    print("Tesseract is ready: " .. tesseractExe)
+--end
 if love.filesystem.getInfo("settings.json") then
     function love.load()
     loadSettings()
@@ -192,6 +227,11 @@ songHitbox = {
         185,
         40
     )
+                                drawCornerBox(
+        tabmenuX - 195, 230,
+        185,
+        40
+    )
                     drawCornerBox(
         tabmenuX - 195, 275,
         185,
@@ -203,10 +243,11 @@ songHitbox = {
         40
     )
                             drawCornerBox(
-        tabmenuX - 195, 230,
+        tabmenuX - 195, 365,
         185,
         40
     )
+
     drawCornerBox (warningx - 500, 560, 500, 40)
     drawCornerBox(740,550,250,30)
     
@@ -262,6 +303,11 @@ songHitbox = {
         325
     )
                                 love.graphics.print(
+        "Changelogs",
+        tabmenuX - 185,
+        370
+    )
+                                love.graphics.print(
         warningtext,
         warningx - 490,
         565
@@ -298,6 +344,9 @@ songHitbox = {
     elseif currentTab == "autobrscuse" then
         require("autobrscuse")
         drawAutoitemusage()
+    elseif currentTab == "changelog" then
+        require("changelog")
+        drawChangelog()
     end
 end
         require("biome")
